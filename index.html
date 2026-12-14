@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONSOL Website Redesign: Option 2 (Full Digital Platform)</title>
+<meta name="description" content="Concept B: a full digital platform for Construction Solutions PLC with online registration, payments, certificate verification, trainee portal and mobile app.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F0E8; --paper-2:#EAE5D9; --ink:#161616; --ink-2:#3B3B3B; --muted:#6B675F;
+  --line:#D9D3C5; --orange:#FF5B1F; --orange-d:#E04A12; --steel:#1F2A30; --steel-2:#2B3940;
+  --green:#1C8A57; --red:#C8372D; --white:#fff; --r:16px; --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Noto Sans Ethiopic",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+body.am{font-family:"Noto Sans Ethiopic",Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3,.disp{font-family:"Space Grotesk","Noto Sans Ethiopic",sans-serif;letter-spacing:-.025em;line-height:1.05}
+h2{font-size:clamp(32px,4.2vw,54px);font-weight:700}
+.kicker{font-family:"Space Grotesk",sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:22px;height:3px;background:var(--orange)}
+.sub{color:var(--muted);font-size:17px;max-width:600px;margin-top:14px}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;border:1.5px solid transparent;transition:.2s;white-space:nowrap}
+.btn-o{background:var(--orange);color:#fff}.btn-o:hover{background:var(--orange-d)}
+.btn-k{background:var(--ink);color:#fff}.btn-k:hover{background:#000}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}.btn-line:hover{background:var(--ink);color:#fff}
+.btn-w{background:#fff;color:var(--ink)}
+.btn-sm{padding:9px 16px;font-size:14px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--paper-2);color:var(--ink-2)}
+.demo-note{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+/* ribbon + header */
+.ribbon{background:var(--ink);color:#bbb;font-size:13px;text-align:center;padding:7px 16px}
+.ribbon b{color:var(--orange)}
+header{position:sticky;top:0;z-index:40;background:rgba(243,240,232,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700;font-size:22px}
+.logo-mark{width:36px;height:36px;background:var(--orange);border-radius:8px;display:grid;place-items:center}
+nav{margin-left:auto}
+nav ul{display:flex;list-style:none;gap:2px}
+nav a{padding:9px 13px;border-radius:999px;font-size:14.5px;font-weight:500;color:var(--ink-2)}
+nav a:hover{background:var(--paper-2);color:var(--ink)}
+.h-actions{display:flex;gap:8px;align-items:center}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;padding:6px 11px;font-size:13px;font-weight:600;color:var(--muted)}
+.lang button.on{background:var(--ink);color:#fff}
+.burger{display:none;background:none;border:0;padding:6px}
+
+/* hero */
+.hero{padding:64px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:start}
+.hero h1{font-size:clamp(46px,7.4vw,104px);font-weight:700}
+.hero h1 .o{color:var(--orange)}
+.hero h1 .stroke{-webkit-text-stroke:2px var(--ink);color:transparent}
+.hero p.lede{font-size:19px;color:var(--ink-2);max-width:560px;margin:26px 0 30px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}
+.hero-meta b{font-family:"Space Grotesk";font-size:34px;display:block;line-height:1}
+.hero-meta span{font-size:13.5px;color:var(--muted)}
+.intakes{background:var(--steel);color:#fff;border-radius:22px;padding:24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.intakes-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.intakes-head h3{font-size:20px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#9FD7B9;font-weight:600}
+.live i{width:8px;height:8px;border-radius:50%;background:#3DDC84;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.intake{display:grid;grid-template-columns:58px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.1)}
+.date{background:rgba(255,255,255,.08);border-radius:10px;text-align:center;padding:7px 0;font-family:"Space Grotesk"}
+.date b{display:block;font-size:22px;line-height:1}
+.date small{font-size:11px;letter-spacing:.08em;color:#B8C4CA}
+.intake h4{font-size:15px;font-weight:600}
+.intake p{font-size:12.5px;color:#9AA9B0}
+.seats{color:#FFB596}
+.intakes .demo-note{color:#8E9DA4;margin-top:12px}
+
+/* partners marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--paper)}
+.track{display:flex;gap:56px;padding:18px 0;width:max-content;animation:slide 32s linear infinite}
+.track span{font-family:"Space Grotesk";font-weight:600;font-size:17px;color:var(--ink-2);display:flex;align-items:center;gap:56px;white-space:nowrap}
+.track span::after{content:"✦";color:var(--orange)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* bento quick actions */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(180px,auto);gap:16px;margin-top:44px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;transition:.25s;position:relative;overflow:hidden}
+.tile:hover{transform:translateY(-3px);box-shadow:0 22px 40px -26px rgba(0,0,0,.35)}
+.tile h3{font-size:22px;margin-bottom:8px}
+.tile p{color:var(--muted);font-size:14.5px}
+.tile .go{margin-top:auto;padding-top:18px;font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:6px}
+.tile .ic{width:44px;height:44px;border-radius:12px;background:var(--paper);display:grid;place-items:center;margin-bottom:18px}
+.tile.big{grid-column:span 2;grid-row:span 2;background:var(--orange);color:#fff;border-color:var(--orange)}
+.tile.big p{color:#FFE3D6;font-size:16px;max-width:380px}
+.tile.big h3{font-size:38px}
+.tile.big .ic{background:rgba(255,255,255,.18)}
+.tile.dark{background:var(--steel);color:#fff;border-color:var(--steel)}
+.tile.dark p{color:#A9B6BC}.tile.dark .ic{background:rgba(255,255,255,.08)}
+.tile.wide{grid-column:1/-1}
+.big-steps{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.big-steps span{background:rgba(255,255,255,.16);padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600}
+
+/* catalogue */
+.cat{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cat-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px;align-items:center}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:0 16px;background:var(--paper)}
+.search input{border:0;background:transparent;padding:12px 0;font:inherit;width:100%;outline:none}
+.seg{display:flex;background:var(--paper);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--ink);color:#fff}
+.grid-c{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.cc{border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;background:var(--paper);transition:.2s}
+.cc:hover{border-color:var(--ink)}
+.cc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.cc h3{font-size:22px;margin-bottom:6px}
+.cc .desc{font-size:14px;color:var(--muted);margin-bottom:16px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;margin-bottom:18px}
+.facts div{background:#fff;border-radius:10px;padding:9px 11px;border:1px solid var(--line)}
+.facts small{display:block;color:var(--muted);font-size:11.5px}
+.facts b{font-weight:600}
+.cc-foot{margin-top:auto;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.price{font-family:"Space Grotesk";font-weight:700;font-size:20px}
+.price small{font-family:Inter;font-weight:500;font-size:12px;color:var(--muted)}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)}
+
+/* verify */
+.verify{background:var(--steel);color:#fff}
+.verify-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.verify .sub{color:#A9B6BC}
+.v-form{display:flex;gap:8px;margin-top:30px;background:#fff;border-radius:999px;padding:6px}
+.v-form input{flex:1;border:0;padding:12px 16px;font:inherit;font-size:16px;outline:none;border-radius:999px;min-width:0}
+.samples{margin-top:14px;font-size:13.5px;color:#A9B6BC}
+.samples button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:4px 10px;font-size:12.5px;margin:4px 4px 0 0}
+.cert{background:#fff;color:var(--ink);border-radius:20px;padding:30px;position:relative;min-height:300px;box-shadow:0 40px 70px -40px rgba(0,0,0,.6)}
+.cert-idle{display:grid;place-items:center;text-align:center;height:100%;min-height:240px;color:var(--muted)}
+.cert-res .stamp{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:7px 14px;border-radius:999px;font-size:14px}
+.ok{background:#E3F4EB;color:var(--green)}.bad{background:#FBE5E3;color:var(--red)}
+.cert-res h3{font-size:28px;margin:18px 0 4px}
+.cert-rows{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.cert-rows small{display:block;color:var(--muted);font-size:12px}
+.cert-rows b{font-size:15px}
+.qr{position:absolute;right:26px;top:26px;width:72px;height:72px}
+
+/* portal + app */
+.portal-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.feat-list{list-style:none;margin-top:28px;display:grid;gap:14px}
+.feat-list li{display:flex;gap:14px;align-items:flex-start}
+.feat-list li b{display:block}
+.feat-list li span{color:var(--muted);font-size:14.5px}
+.chk{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none;font-size:13px;margin-top:2px}
+.dash{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -50px rgba(0,0,0,.45)}
+.dash-bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--paper)}
+.dash-bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dash-bar span{margin-left:10px;font-size:12.5px;color:var(--muted)}
+.dash-body{display:grid;grid-template-columns:150px 1fr;min-height:360px}
+.dash-side{border-right:1px solid var(--line);padding:16px 10px;font-size:13.5px}
+.dash-side div{padding:9px 12px;border-radius:9px;color:var(--muted);margin-bottom:2px}
+.dash-side div.on{background:var(--ink);color:#fff}
+.dash-main{padding:22px}
+.dash-main h4{font-family:"Space Grotesk";font-size:20px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.kpi{background:var(--paper);border-radius:12px;padding:12px}
+.kpi b{font-family:"Space Grotesk";font-size:24px;display:block}
+.kpi small{font-size:12px;color:var(--muted)}
+.course-prog{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.course-prog .row{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:8px}
+.bar{height:8px;background:var(--paper-2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--orange);border-radius:99px}
+.course-prog p{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+.app{background:var(--orange);color:#fff;border-radius:28px;padding:60px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;overflow:hidden;position:relative}
+.app .sub{color:#FFE3D6}
+.app-feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px 0}
+.app-feats div{background:rgba(255,255,255,.14);padding:12px 14px;border-radius:12px;font-size:14px;font-weight:600}
+.phones{display:flex;gap:18px;justify-content:center;align-items:flex-end}
+.phone{width:210px;background:var(--ink);border-radius:34px;padding:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.phone.small{width:180px;transform:translateY(24px)}
+.screen{background:var(--paper);border-radius:26px;overflow:hidden;color:var(--ink);height:400px;display:flex;flex-direction:column}
+.phone.small .screen{height:340px}
+.notch{width:70px;height:18px;background:var(--ink);border-radius:0 0 12px 12px;margin:0 auto}
+.scr-head{padding:12px 14px 8px}
+.scr-head small{color:var(--muted);font-size:11px}
+.scr-head b{display:block;font-family:"Space Grotesk";font-size:17px}
+.scr-card{margin:6px 12px;background:#fff;border-radius:12px;padding:10px 12px;border:1px solid var(--line);font-size:12px}
+.scr-card b{display:block;font-size:13px}
+.scr-card.hl{background:var(--steel);color:#fff;border-color:var(--steel)}
+.scr-card.hl small{color:#A9B6BC}
+.tg{background:#E7EEF4;flex:1;padding:10px;display:flex;flex-direction:column;gap:8px;font-size:12px}
+.msg{max-width:85%;padding:8px 10px;border-radius:12px;background:#fff}
+.msg.me{align-self:flex-end;background:#D6F0C8}
+.tg-head{background:#2AABEE;color:#fff;padding:12px 14px;font-weight:600;font-size:13px}
+.kbd{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.kbd span{background:rgba(42,171,238,.15);color:#1A7FB5;text-align:center;padding:6px;border-radius:8px;font-weight:600}
+
+/* projects */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.proj{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
+.proj .num{font-family:"Space Grotesk";font-size:56px;font-weight:700;color:var(--orange);line-height:1}
+.proj .num small{font-size:18px;color:var(--ink)}
+.proj h3{font-size:19px;margin:16px 0 8px;line-height:1.25}
+.proj p{font-size:14px;color:var(--muted)}
+.proj .client{margin-top:auto;padding-top:18px;font-size:12.5px;font-weight:600;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
+
+/* events */
+.ev-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.ev{display:grid;grid-template-columns:76px 1fr auto;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.ev:first-child{border-top:1px solid var(--line)}
+.ev .d{font-family:"Space Grotesk";text-align:center;border:1.5px solid var(--ink);border-radius:12px;padding:8px 0}
+.ev .d b{display:block;font-size:26px;line-height:1}
+.ev .d small{font-size:11px;letter-spacing:.1em}
+.ev h4{font-size:17px}
+.ev p{font-size:13.5px;color:var(--muted)}
+
+/* staff / crm */
+.crm{background:#fff;border-top:1px solid var(--line)}
+.crm-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;overflow-x:auto}
+.tbl-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.tbl-head b{font-family:"Space Grotesk";font-size:18px}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.st{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.st.new{background:#FFE6DB;color:var(--orange-d)}.st.paid{background:#E3F4EB;color:var(--green)}.st.fu{background:#E6ECF5;color:#2F5597}
+
+/* newsletter + contact */
+.news-band{background:var(--ink);color:#fff;border-radius:24px;padding:44px;display:flex;gap:30px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.news-band h3{font-size:30px}
+.news-band p{color:#aaa;margin-top:6px}
+.nl{display:flex;gap:8px;background:#fff;border-radius:999px;padding:5px;flex:1;max-width:460px;min-width:260px}
+.nl input{flex:1;border:0;padding:10px 14px;font:inherit;outline:none;border-radius:999px;min-width:0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px}
+.c-item{padding:20px 0;border-top:1px solid var(--line)}
+.c-item small{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.c-item p{font-size:18px;font-weight:500;margin-top:4px}
+.c-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}
+.form label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+.form input,.form select,.form textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:var(--paper)}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.form textarea{min-height:100px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .btn{width:100%;margin-top:20px}
+.ok-msg{display:none;margin-top:14px;padding:14px;border-radius:12px;background:#E3F4EB;color:var(--green);font-weight:600;font-size:14.5px}
+
+footer{background:var(--ink);color:#aaa;padding:70px 0 30px;margin-top:0}
+.f-big{font-family:"Space Grotesk";font-size:clamp(40px,7vw,96px);color:#fff;font-weight:700;letter-spacing:-.03em;line-height:1}
+.f-big span{color:var(--orange)}
+.f-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:56px;font-size:14.5px}
+.f-grid h4{color:#fff;font-size:14px;margin-bottom:12px}
+.f-grid li{list-style:none;padding:4px 0}
+.f-grid a:hover{color:#fff}
+.f-bot{border-top:1px solid #333;margin-top:46px;padding-top:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,10,10,.55);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.sheet{background:#fff;border-radius:22px;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:28px;position:relative}
+.x{position:absolute;right:16px;top:16px;border:0;background:var(--paper);width:36px;height:36px;border-radius:50%;font-size:18px}
+.steps-ind{display:flex;gap:6px;margin:6px 0 22px}
+.steps-ind i{flex:1;height:5px;border-radius:9px;background:var(--paper-2)}
+.steps-ind i.on{background:var(--orange)}
+.sheet h3{font-size:26px;margin-bottom:4px}
+.sheet .sub{font-size:14.5px;margin-top:4px}
+.opt{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-top:10px;cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt input{accent-color:var(--orange);width:18px;height:18px}
+.opt b{display:block;font-size:15px}
+.opt span{font-size:13px;color:var(--muted)}
+.sum{background:var(--paper);border-radius:14px;padding:16px;margin-top:16px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;padding:4px 0}
+.sum .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:700;font-size:16px}
+.nav-btns{display:flex;gap:10px;margin-top:22px}
+.nav-btns .btn{flex:1}
+.success{text-align:center;padding:10px 0}
+.success .big-ok{width:74px;height:74px;border-radius:50%;background:#E3F4EB;color:var(--green);display:grid;place-items:center;margin:0 auto 18px;font-size:34px}
+.ref{font-family:"Space Grotesk";font-size:24px;background:var(--paper);display:inline-block;padding:8px 16px;border-radius:10px;margin:12px 0}
+
+@media (max-width:1060px){
+  .tile.wide{grid-column:span 2}
+  nav{display:none;position:absolute;left:0;right:0;top:72px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 24px 20px}
+  nav.open{display:block}
+  nav ul{flex-direction:column}
+  .burger{display:block}
+  .hero-grid,.verify-grid,.portal-grid,.app,.ev-wrap,.crm-grid,.contact-grid{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr 1fr}
+  .grid-c,.proj-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  section{padding:68px 0}
+  .h-actions .btn-line{display:none}
+  .bento,.grid-c,.proj-grid,.two,.f-grid,.app-feats{grid-template-columns:1fr}
+  .tile.big,.tile.wide{grid-column:auto;grid-row:auto}
+  .tile.big h3{font-size:30px}
+  .app{padding:32px 22px}
+  .phone.small{display:none}
+  .dash-body{grid-template-columns:1fr}
+  .dash-side{display:none}
+  .kpis{grid-template-columns:1fr 1fr 1fr}
+  .ev{grid-template-columns:64px 1fr}
+  .ev .btn{grid-column:2;justify-self:start}
+  .news-band{padding:30px 22px}
+  .cert-rows{grid-template-columns:1fr}
+  .qr{width:56px;height:56px}
+  header .wrap{gap:10px}
+  .h-actions .btn-o{display:none}
+  .hero-grid>*,.verify-grid>*,.portal-grid>*,.crm-grid>*,.contact-grid>*,.ev-wrap>*,.app>*{min-width:0}
+  h2{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><b>Design option 2 of 3</b> · Unofficial redesign proposal for Construction Solutions PLC by Eyob Afework. Dates, fees and records shown are sample data.</div>
+
+<header>
+  <div class="wrap">
+    <a href="#top" class="logo"><span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V11l6-7 6 7v10"/></svg></span>CONSOL</a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#courses" data-i18n="nav_courses">Courses</a></li>
+        <li><a href="#verify" data-i18n="nav_verify">Verify certificate</a></li>
+        <li><a href="#portal" data-i18n="nav_portal">Trainee portal</a></li>
+        <li><a href="#consultancy" data-i18n="nav_consult">Consultancy</a></li>
+        <li><a href="#events" data-i18n="nav_events">Events</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="h-actions">
+      <div class="lang"><button class="on" data-lang="en">EN</button><button data-lang="am">አማ</button></div>
+      <a href="#portal" class="btn btn-line btn-sm" data-i18n="login">Log in</a>
+      <button class="btn btn-o btn-sm" onclick="openReg()" data-i18n="register">Register</button>
+      <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#161616" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Construction Solutions PLC · Since 2005</span>
+      <h1 style="margin-top:22px" data-i18n-html="hero_h">Skills that <span class="o">build</span> <span class="stroke">Ethiopia.</span></h1>
+      <p class="lede" data-i18n="hero_p">Register for Autodesk and PMI training, sit your Pearson VUE exam, verify certificates and learn online, all in one place.</p>
+      <div class="hero-cta">
+        <button class="btn btn-o" onclick="openReg()" data-i18n="cta_reg">Register for a course →</button>
+        <a href="#verify" class="btn btn-line" data-i18n="cta_verify">Verify a certificate</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>20,000+</b><span>professionals trained</span></div>
+        <div><b>100+</b><span>client organizations</span></div>
+        <div><b>200+</b><span>expert trainers</span></div>
+      </div>
+    </div>
+    <aside class="intakes">
+      <div class="intakes-head"><h3>Upcoming intakes</h3><span class="live"><i></i>Open for registration</span></div>
+      <div id="intakeList"></div>
+      <a href="#courses" class="btn btn-w" style="width:100%;margin-top:16px">See all courses</a>
+      <p class="demo-note">Sample dates and seats for demonstration</p>
+    </aside>
+  </div>
+</section>
+
+<div class="marquee"><div class="track">
+  <span>Autodesk Authorized Training Center</span><span>PMI Authorized Training Partner</span><span>Pearson VUE Authorized Test Center</span><span>Construction Management Consultancy</span>
+  <span>Autodesk Authorized Training Center</span><span>PMI Authorized Training Partner</span><span>Pearson VUE Authorized Test Center</span><span>Construction Management Consultancy</span>
+</div></div>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">One platform</span>
+    <h2 style="margin-top:16px">Everything a trainee or client needs,<br>online.</h2>
+    <div class="bento">
+      <div class="tile big">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div>
+        <h3>Register and pay online in 3 minutes</h3>
+        <p>Pick a course and date, fill in your details, and pay by Telebirr, Chapa or bank transfer. Your seat and receipt are confirmed instantly.</p>
+        <div class="big-steps"><span>1 · Choose course</span><span>2 · Your details</span><span>3 · Pay &amp; confirm</span></div>
+        <button class="btn btn-w" style="margin-top:28px;align-self:flex-start" onclick="openReg()">Start registration →</button>
+      </div>
+      <a href="#verify" class="tile dark">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Verify a certificate</h3><p>Employers confirm any CONSOL certificate by ID or QR code.</p><span class="go">Verify now →</span>
+      </a>
+      <a href="#portal" class="tile">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#161616" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>Trainee portal</h3><p>Materials, recordings, quizzes, attendance and PDUs.</p><span class="go">Open portal →</span>
+      </a>
+      <a href="#contact" class="tile">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#161616" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Book a Pearson VUE exam</h3><p>Sit global certification exams in Addis Ababa.</p><span class="go">Book a slot →</span>
+      </a>
+      <a href="#consultancy" class="tile">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#161616" stroke-width="2"><path d="M3 21h18M6 21V8h12v13M9 12h6M9 16h6"/></svg></div>
+        <h3>Request consultancy</h3><p>PM systems, maturity assessments, feasibility studies.</p><span class="go">Get a proposal →</span>
+      </a>
+      <a href="#app" class="tile wide dark" style="background:#2AABEE;border-color:#2AABEE">
+        <div class="ic" style="background:rgba(255,255,255,.2)"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.1z"/></svg></div>
+        <h3>@CONSOL_bot on Telegram</h3><p style="color:#E3F4FD">Course dates, fees and quick enquiries, right inside Telegram.</p><span class="go">See how it works →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="cat" id="courses">
+  <div class="wrap">
+    <div class="cat-head">
+      <div><span class="kicker">Course catalogue</span><h2 style="margin-top:16px">Find your course</h2></div>
+      <p class="sub" style="margin:0;max-width:420px">Instructor-led by certified trainers. Corporate groups get custom schedules.</p>
+    </div>
+    <div class="toolbar">
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B675F" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search Revit, PMP, Civil 3D…"></label>
+      <div class="seg" id="catSeg"><button class="on" data-v="all">All</button><button data-v="pm">Project mgmt</button><button data-v="bim">BIM</button><button data-v="eng">Structural &amp; civil</button></div>
+      <div class="seg" id="modeSeg"><button class="on" data-v="all">Any mode</button><button data-v="In person">In person</button><button data-v="Online">Online</button></div>
+    </div>
+    <div class="grid-c" id="courseGrid"></div>
+    <p class="demo-note">Durations are from CONSOL's current site. Dates, fees and delivery modes are sample data for this concept.</p>
+  </div>
+</section>
+
+<section class="verify" id="verify">
+  <div class="wrap verify-grid">
+    <div>
+      <span class="kicker" style="color:#fff">Certificate verification</span>
+      <h2 style="margin-top:16px">Is this certificate genuine?</h2>
+      <p class="sub">Every CONSOL certificate carries a unique ID and QR code. Employers and HR teams can confirm it here in seconds, protecting trainees and the CONSOL name.</p>
+      <form class="v-form" onsubmit="event.preventDefault();verify()">
+        <input id="certId" placeholder="Enter certificate ID, e.g. CSL-26-00418" aria-label="Certificate ID">
+        <button class="btn btn-o" type="submit">Verify</button>
+      </form>
+      <p class="samples">Try a sample: <button onclick="tryId('CSL-26-00418')">CSL-26-00418</button><button onclick="tryId('CSL-25-01192')">CSL-25-01192</button><button onclick="tryId('CSL-00-12345')">CSL-00-12345</button></p>
+    </div>
+    <div class="cert" id="certBox">
+      <div class="cert-idle"><div><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#B5AE9F" stroke-width="1.5" style="margin:0 auto 12px"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>Enter an ID or scan the QR code on a certificate<br>to see its record here.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="portal">
+  <div class="wrap portal-grid">
+    <div>
+      <span class="kicker">Trainee portal · LMS</span>
+      <h2 style="margin-top:16px">Learning continues after class.</h2>
+      <p class="sub">Each trainee gets a personal account. Trainees outside Addis Ababa can join blended and online courses.</p>
+      <ul class="feat-list">
+        <li><span class="chk">✓</span><div><b>Course materials &amp; recordings</b><span>Slides, exercise files and session videos in one place.</span></div></li>
+        <li><span class="chk">✓</span><div><b>Quizzes &amp; PMP mock exams</b><span>Practice tests with instant scoring.</span></div></li>
+        <li><span class="chk">✓</span><div><b>Attendance, PDUs &amp; certificates</b><span>Download certificates and track PDUs for PMI renewal.</span></div></li>
+      </ul>
+      <button class="btn btn-k" style="margin-top:30px" onclick="openModal('loginModal')">Log in to portal</button>
+    </div>
+    <div class="dash" aria-label="Trainee portal preview">
+      <div class="dash-bar"><i></i><i></i><i></i><span>portal.consol · Trainee dashboard</span></div>
+      <div class="dash-body">
+        <div class="dash-side"><div class="on">Dashboard</div><div>My courses</div><div>Recordings</div><div>Mock exams</div><div>Certificates</div><div>Payments</div></div>
+        <div class="dash-main">
+          <h4>Selam, Hana 👋</h4>
+          <div class="kpis"><div class="kpi"><b>2</b><small>Active courses</small></div><div class="kpi"><b>28</b><small>PDUs earned</small></div><div class="kpi"><b>3</b><small>Certificates</small></div></div>
+          <div class="course-prog"><div class="row"><span>PMP® Certification Prep</span><span>72%</span></div><div class="bar"><i style="width:72%"></i></div><p>Next: Mock exam 3 · Sat, 9:00 AM</p></div>
+          <div class="course-prog"><div class="row"><span>Revit Structure</span><span>40%</span></div><div class="bar"><i style="width:40%"></i></div><p>Next: Session 6 · Family editor</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="app" style="padding-top:0">
+  <div class="wrap">
+    <div class="app">
+      <div>
+        <span class="kicker" style="color:#fff">Mobile app + Telegram bot</span>
+        <h2 style="margin-top:16px">CONSOL in every pocket.</h2>
+        <p class="sub">An Android app for trainees and alumni, and a Telegram bot for anyone who wants quick answers. Both run on the same system as the website, so staff update content once.</p>
+        <div class="app-feats"><div>Push alerts for new intakes</div><div>Register &amp; pay in-app</div><div>Digital certificates + QR</div><div>PDU tracker for PMP holders</div></div>
+        <div class="hero-cta"><span class="btn btn-k">Android app · Phase 2</span><span class="btn btn-w">Open @CONSOL_bot</span></div>
+      </div>
+      <div class="phones">
+        <div class="phone"><div class="screen"><div class="notch"></div>
+          <div class="scr-head"><small>Good morning</small><b>Your next class</b></div>
+          <div class="scr-card hl"><b>PMP® Prep · Session 9</b><small>Sat · 9:00 AM · Room 301</small></div>
+          <div class="scr-card"><b>🔔 New intake open</b>Civil 3D · seats filling fast</div>
+          <div class="scr-card"><b>📜 Certificate ready</b>Revit Architecture · tap to view QR</div>
+          <div class="scr-card"><b>⏱ 28 / 60 PDUs</b><div class="bar" style="margin-top:6px"><i style="width:47%"></i></div></div>
+        </div></div>
+        <div class="phone small"><div class="screen"><div class="notch" style="background:#2AABEE"></div>
+          <div class="tg-head">CONSOL Bot</div>
+          <div class="tg">
+            <div class="msg me">/courses</div>
+            <div class="msg">Here are the next intakes 👇<br>• PMP® Prep<br>• Revit Architecture<br>• Civil 3D</div>
+            <div class="kbd"><span>Fees</span><span>Dates</span><span>Register</span><span>Talk to us</span></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="consultancy" style="padding-top:20px">
+  <div class="wrap">
+    <span class="kicker">Consultancy track record</span>
+    <h2 style="margin-top:16px">Trusted by national institutions.</h2>
+    <div class="proj-grid">
+      <div class="proj"><div class="num">91<small> ULGs</small></div><h3>Value for money assessment of capital investments</h3><p>Quality of capital investments for EFY 2013, Urban Institutional &amp; Infrastructure Development Program. Kick-off December 2021.</p><span class="client">Ministry of Urban Development &amp; Infrastructure</span></div>
+      <div class="proj"><div class="num">OPM3</div><h3>Organizational project management maturity</h3><p>Implementation manual, strategy and assessor training in Bahir Dar for construction organizations. October 2022.</p><span class="client">Ministry of Urban Development &amp; Infrastructure</span></div>
+      <div class="proj"><div class="num">2017</div><h3>Ethiopian Construction Project Management Manual Series</h3><p>Consultancy service to prepare the national manual series for construction project management.</p><span class="client">Ethiopian Construction Project Management Institute</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="events" style="padding-top:20px">
+  <div class="wrap ev-wrap">
+    <div>
+      <span class="kicker">Events &amp; calendar</span>
+      <h2 style="margin-top:16px">What's on.</h2>
+      <p class="sub">Staff add events from the admin panel. Visitors can add any date to their calendar in one tap.</p>
+      <p class="demo-note">Sample events for demonstration</p>
+    </div>
+    <div id="evList"></div>
+  </div>
+</section>
+
+<section class="crm">
+  <div class="wrap crm-grid">
+    <div>
+      <span class="kicker">For CONSOL staff</span>
+      <h2 style="margin-top:16px">Every enquiry in one place.</h2>
+      <p class="sub">Form, phone, Telegram and WhatsApp enquiries land in one staff dashboard with a status and follow-up reminders. Staff update courses, dates, events and news without a developer.</p>
+      <ul class="feat-list">
+        <li><span class="chk">✓</span><div><b>Registrations &amp; payments</b><span>See who paid, by which method, and print receipts.</span></div></li>
+        <li><span class="chk">✓</span><div><b>Lead follow-up</b><span>No enquiry gets lost; see which courses people ask about most.</span></div></li>
+      </ul>
+    </div>
+    <div class="tbl">
+      <div class="tbl-head"><b>Enquiries &amp; registrations</b><span class="pill">Sample data</span></div>
+      <table>
+        <thead><tr><th>Name</th><th>Interest</th><th>Source</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Dawit T.</td><td>PMP® Prep</td><td>Website</td><td><span class="st paid">Paid · Telebirr</span></td></tr>
+          <tr><td>Selam G.</td><td>Revit Architecture</td><td>Telegram</td><td><span class="st new">New</span></td></tr>
+          <tr><td>Abel Construction</td><td>Group training (12)</td><td>Phone</td><td><span class="st fu">Follow up Fri</span></td></tr>
+          <tr><td>Meron A.</td><td>Pearson VUE exam</td><td>Website</td><td><span class="st paid">Paid · Chapa</span></td></tr>
+          <tr><td>Yonas K.</td><td>Civil 3D</td><td>WhatsApp</td><td><span class="st new">New</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="news-band">
+      <div><h3>Join 20,000+ CONSOL alumni</h3><p>Get new intake dates and alumni offers by email. No spam.</p></div>
+      <form class="nl" onsubmit="event.preventDefault();this.innerHTML='<p style=\'padding:10px 14px;color:#1C8A57;font-weight:600\'>✓ Subscribed (demo)</p>'"><input type="email" placeholder="Your email" required><button class="btn btn-o btn-sm">Subscribe</button></form>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <span class="kicker">Contact</span>
+        <h2 style="margin-top:16px">Let's talk.</h2>
+        <div style="margin-top:30px">
+          <div class="c-item"><small>Call</small><p>+251 114 70 04 52 · +251 911 51 30 11</p></div>
+          <div class="c-item"><small>Email</small><p>info@constructionsolutionsplc.com</p></div>
+          <div class="c-item"><small>Visit</small><p>Martereza Building, 3rd Floor, Office 301<br>Meskel Flower to Wello Sefer St, Addis Ababa</p></div>
+        </div>
+        <div class="c-btns"><span class="btn btn-k">WhatsApp us</span><span class="btn btn-line">Telegram bot</span><a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Martereza+Building+Meskel+Flower+Addis+Ababa">Get directions</a></div>
+      </div>
+      <form class="form" onsubmit="event.preventDefault();sendEnquiry(this)">
+        <div class="two"><div><label for="cn">Full name</label><input id="cn" required></div><div><label for="cp">Phone</label><input id="cp" type="tel" placeholder="+251" required></div></div>
+        <label for="ce">Email</label><input id="ce" type="email">
+        <label for="ct">I'm interested in</label>
+        <select id="ct"><option>Individual training</option><option>Corporate / group training</option><option>Pearson VUE exam booking</option><option>Consultancy services</option></select>
+        <label for="cm">Message</label><textarea id="cm" placeholder="Course, number of people, preferred dates…"></textarea>
+        <button class="btn btn-o" type="submit">Send enquiry</button>
+        <div class="ok-msg" id="okMsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-big">Your partner<br>in <span>growth.</span></div>
+    <div class="f-grid">
+      <div><h4>Learn</h4><ul><li><a href="#courses">Course catalogue</a></li><li><a href="#portal">Trainee portal</a></li><li><a href="#verify">Verify certificate</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#consultancy">Consultancy</a></li><li><a href="#events">Events</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Partners</h4><ul><li>Autodesk ATC</li><li>PMI ATP</li><li>Pearson VUE Test Center</li></ul></div>
+      <div><h4>Office</h4><ul><li>+251 114 70 04 52</li><li>info@constructionsolutionsplc.com</li><li>Addis Ababa, Ethiopia</li></ul></div>
+    </div>
+    <div class="f-bot"><span>Option 2 · Redesign proposal for Construction Solutions PLC · Not the official website</span><span>Design by Eyob Afework</span></div>
+  </div>
+</footer>
+
+<!-- registration modal -->
+<div class="modal" id="regModal" onclick="if(event.target===this)closeModal('regModal')">
+  <div class="sheet">
+    <button class="x" onclick="closeModal('regModal')" aria-label="Close">×</button>
+    <div class="steps-ind"><i class="on"></i><i></i><i></i><i></i></div>
+    <div id="regBody"></div>
+  </div>
+</div>
+
+<!-- login modal -->
+<div class="modal" id="loginModal" onclick="if(event.target===this)closeModal('loginModal')">
+  <div class="sheet" style="max-width:420px">
+    <button class="x" onclick="closeModal('loginModal')" aria-label="Close">×</button>
+    <h3>Trainee portal</h3><p class="sub">Log in with the phone number or email you registered with.</p>
+    <form class="form" style="border:0;padding:0;margin-top:10px" onsubmit="event.preventDefault();this.innerHTML='<div class=\'ok-msg\' style=\'display:block\'>Demo only: in the live system this opens the dashboard shown on the page.</div>'">
+      <label for="lu">Phone or email</label><input id="lu" required>
+      <label for="lp">Password</label><input id="lp" type="password" required>
+      <button class="btn btn-k" type="submit">Log in</button>
+      <p class="demo-note" style="text-align:center">Forgot password? Reset by SMS or email</p>
+    </form>
+  </div>
+</div>
+
+<script>
+// ---------- sample data ----------
+var courses=[
+ {id:'pmp',t:'PMP® Certification Prep',p:'PMI® ATP',c:'pm',d:'35 PDUs',desc:'Exam preparation for the Project Management Professional credential.',start:'2027-01-10',mode:'In person',fee:'ETB 18,000',seats:6},
+ {id:'rva',t:'Revit Architecture',p:'Autodesk® ATC',c:'bim',d:'36 hrs',desc:'Model, document and present buildings in Revit.',start:'2027-01-17',mode:'In person',fee:'ETB 14,500',seats:9},
+ {id:'rvs',t:'Revit Structure',p:'Autodesk® ATC',c:'eng',d:'36 hrs',desc:'Structural modelling, reinforcement and documentation.',start:'2027-01-24',mode:'Online',fee:'ETB 14,500',seats:12},
+ {id:'rob',t:'Robot Structural Analysis',p:'Autodesk® ATC',c:'eng',d:'32 hrs',desc:'Analyse and design structures with Robot.',start:'2027-02-07',mode:'In person',fee:'ETB 13,000',seats:8},
+ {id:'mep',t:'Revit MEP',p:'Autodesk® ATC',c:'bim',d:'32 hrs',desc:'Mechanical, electrical and plumbing systems in Revit.',start:'2027-02-14',mode:'Online',fee:'ETB 13,000',seats:10},
+ {id:'nav',t:'Navisworks',p:'Autodesk® ATC',c:'bim',d:'32 hrs',desc:'Model coordination, clash detection and 4D simulation.',start:'2027-02-21',mode:'In person',fee:'ETB 13,000',seats:7},
+ {id:'b36',t:'BIM 360',p:'Autodesk® ATC',c:'bim',d:'32 hrs',desc:'Cloud collaboration and document control for BIM teams.',start:'2027-03-07',mode:'Online',fee:'ETB 13,000',seats:14},
+ {id:'c3d',t:'Civil 3D',p:'Autodesk® ATC',c:'eng',d:'36 hrs',desc:'Road, site and infrastructure design in Civil 3D.',start:'2027-01-31',mode:'In person',fee:'ETB 14,500',seats:4}
+];
+var certs={
+ 'CSL-26-00418':{n:'Hana Tesfaye',c:'PMP® Certification Prep (35 PDUs)',d:'14 March 2026',s:'Valid'},
+ 'CSL-25-01192':{n:'Biruk Alemu',c:'Revit Structure (36 hrs)',d:'2 August 2025',s:'Valid'}
+};
+var events=[
+ {d:'2027-01-10',t:'PMP® Prep: January intake begins',p:'In person · Martereza Building, Office 301'},
+ {d:'2027-01-21',t:'Free webinar: BIM for Ethiopian contractors',p:'Online · 90 minutes'},
+ {d:'2027-02-04',t:'Pearson VUE exam day',p:'Testing center · by appointment'},
+ {d:'2027-02-18',t:'Construction PM maturity breakfast briefing',p:'For public and private sector leaders'}
+];
+var MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+function dd(s){return {day:+s.slice(8,10),mon:MON[+s.slice(5,7)-1]}}
+function nice(s){var x=dd(s);return x.day+' '+x.mon.charAt(0)+x.mon.slice(1).toLowerCase()+' '+s.slice(0,4)}
+
+// intakes
+document.getElementById('intakeList').innerHTML=courses.slice().sort(function(a,b){return a.start<b.start?-1:1}).slice(0,4).map(function(c){var x=dd(c.start);return '<div class="intake"><div class="date"><b>'+x.day+'</b><small>'+x.mon+'</small></div><div><h4>'+c.t+'</h4><p>'+c.mode+' · '+c.d+' · <span class="seats">'+c.seats+' seats left</span></p></div><button class="btn btn-o btn-sm" onclick="openReg(\''+c.id+'\')">Register</button></div>'}).join('');
+
+// catalogue
+var fCat='all',fMode='all';
+function renderCourses(){
+ var q=document.getElementById('q').value.toLowerCase();
+ var list=courses.filter(function(c){return (fCat==='all'||c.c===fCat)&&(fMode==='all'||c.mode===fMode)&&(c.t+' '+c.p).toLowerCase().indexOf(q)>-1});
+ document.getElementById('courseGrid').innerHTML=list.length?list.map(function(c){return '<article class="cc"><div class="cc-top"><span class="pill">'+c.p+'</span><span class="pill" style="background:'+(c.mode==='Online'?'#E6ECF5':'#FFE6DB')+'">'+c.mode+'</span></div><h3>'+c.t+'</h3><p class="desc">'+c.desc+'</p><div class="facts"><div><small>Duration</small><b>'+c.d+'</b></div><div><small>Next start</small><b>'+nice(c.start)+'</b></div></div><div class="cc-foot"><div class="price">'+c.fee+'<br><small>'+c.seats+' seats left</small></div><button class="btn btn-k btn-sm" onclick="openReg(\''+c.id+'\')">Register</button></div></article>'}).join(''):'<div class="empty">No courses match. Try another search, or <a href="#contact" style="text-decoration:underline">ask us</a> about custom training.</div>';
+}
+document.getElementById('q').addEventListener('input',renderCourses);
+function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');cb(b.dataset.v);renderCourses()}})}
+seg('catSeg',function(v){fCat=v});seg('modeSeg',function(v){fMode=v});
+renderCourses();
+
+// events
+document.getElementById('evList').innerHTML=events.map(function(e){var x=dd(e.d);return '<div class="ev"><div class="d"><b>'+x.day+'</b><small>'+x.mon+'</small></div><div><h4>'+e.t+'</h4><p>'+e.p+'</p></div><button class="btn btn-line btn-sm" onclick="this.textContent=\'✓ Added\'">Add to calendar</button></div>'}).join('');
+
+// verify
+function tryId(id){document.getElementById('certId').value=id;verify()}
+function verify(){
+ var id=document.getElementById('certId').value.trim().toUpperCase(),box=document.getElementById('certBox'),c=certs[id];
+ if(!id)return;
+ box.innerHTML=c?'<div class="cert-res"><svg class="qr" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><g fill="#161616"><rect x="0" y="0" width="7" height="7"/><rect x="14" y="0" width="7" height="7"/><rect x="0" y="14" width="7" height="7"/></g><g fill="#fff"><rect x="1" y="1" width="5" height="5"/><rect x="15" y="1" width="5" height="5"/><rect x="1" y="15" width="5" height="5"/></g><g fill="#161616"><rect x="2" y="2" width="3" height="3"/><rect x="16" y="2" width="3" height="3"/><rect x="2" y="16" width="3" height="3"/><rect x="9" y="1" width="2" height="2"/><rect x="8" y="5" width="3" height="2"/><rect x="9" y="9" width="3" height="3"/><rect x="14" y="9" width="2" height="2"/><rect x="17" y="12" width="3" height="2"/><rect x="9" y="15" width="2" height="4"/><rect x="13" y="16" width="4" height="2"/><rect x="18" y="17" width="2" height="3"/><rect x="2" y="9" width="4" height="2"/></g></svg><span class="stamp ok">✓ Verified genuine</span><h3>'+c.n+'</h3><p style="color:var(--muted)">has successfully completed</p><div class="cert-rows"><div><small>Course</small><b>'+c.c+'</b></div><div><small>Certificate ID</small><b>'+id+'</b></div><div><small>Issued</small><b>'+c.d+'</b></div><div><small>Status</small><b style="color:var(--green)">'+c.s+'</b></div></div><p class="demo-note">Sample record for demonstration</p></div>'
+ :'<div class="cert-res"><span class="stamp bad">✕ No record found</span><h3>'+id+'</h3><p style="color:var(--muted);margin-top:8px">We could not find a certificate with this ID. Check the ID, or contact CONSOL on +251 114 70 04 52 to report a possible fake certificate.</p></div>';
+}
+
+// modal helpers
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal('regModal');closeModal('loginModal')}});
+
+// registration flow
+var reg={step:1,course:null,name:'',phone:'',email:'',org:'',pay:'telebirr'};
+function openReg(id){reg={step:1,course:id||courses[0].id,name:'',phone:'',email:'',org:'',pay:'telebirr'};drawReg();openModal('regModal')}
+function cur(){return courses.filter(function(c){return c.id===reg.course})[0]}
+function drawReg(){
+ document.querySelectorAll('.steps-ind i').forEach(function(i,k){i.classList.toggle('on',k<reg.step)});
+ var b=document.getElementById('regBody'),c=cur();
+ if(reg.step===1){
+  b.innerHTML='<h3>Choose your course</h3><p class="sub">Step 1 of 3</p>'+courses.map(function(x){return '<label class="opt"><input type="radio" name="rc" value="'+x.id+'" '+(x.id===reg.course?'checked':'')+'><div><b>'+x.t+'</b><span>Starts '+nice(x.start)+' · '+x.mode+' · '+x.fee+'</span></div></label>'}).join('')+'<div class="nav-btns"><button class="btn btn-o" onclick="reg.course=document.querySelector(\'input[name=rc]:checked\').value;reg.step=2;drawReg()">Continue →</button></div>';
+ } else if(reg.step===2){
+  b.innerHTML='<h3>Your details</h3><p class="sub">Step 2 of 3 · '+c.t+'</p><form class="form" style="border:0;padding:0" id="rf"><label>Full name</label><input id="rn" required value="'+reg.name+'"><div class="two"><div><label>Phone</label><input id="rp" type="tel" placeholder="+251" required value="'+reg.phone+'"></div><div><label>Email</label><input id="re" type="email" value="'+reg.email+'"></div></div><label>Organization (optional)</label><input id="ro" value="'+reg.org+'"></form><div class="nav-btns"><button class="btn btn-line" onclick="reg.step=1;drawReg()">Back</button><button class="btn btn-o" onclick="saveDetails()">Continue →</button></div>';
+ } else if(reg.step===3){
+  var pays=[['telebirr','Telebirr','Pay from your Telebirr wallet'],['chapa','Chapa','Cards, CBE Birr, M-Pesa and other local options'],['bank','Bank transfer','Transfer to CONSOL\'s account and upload the receipt']];
+  b.innerHTML='<h3>Payment</h3><p class="sub">Step 3 of 3</p>'+pays.map(function(p){return '<label class="opt"><input type="radio" name="pm" value="'+p[0]+'" '+(reg.pay===p[0]?'checked':'')+'><div><b>'+p[1]+'</b><span>'+p[2]+'</span></div></label>'}).join('')+'<div class="sum"><div><span>'+c.t+'</span><span>'+c.fee+'</span></div><div><span>Starts</span><span>'+nice(c.start)+'</span></div><div class="tot"><span>Total</span><span>'+c.fee+'</span></div></div><div class="nav-btns"><button class="btn btn-line" onclick="reg.step=2;drawReg()">Back</button><button class="btn btn-o" onclick="reg.pay=document.querySelector(\'input[name=pm]:checked\').value;reg.step=4;drawReg()">Pay &amp; confirm</button></div><p class="demo-note" style="text-align:center">Demo: no real payment is taken</p>';
+ } else {
+  var ref='CSL-R-'+(1000+Math.floor(Math.random()*9000));
+  b.innerHTML='<div class="success"><div class="big-ok">✓</div><h3>You\'re registered!</h3><p class="sub" style="margin:8px auto 0">'+(reg.name||'Your')+' seat for <b>'+c.t+'</b> on '+nice(c.start)+' is confirmed.</p><div class="ref">'+ref+'</div><p class="sub" style="margin:0 auto">A receipt is sent by SMS and email, and the course appears in your trainee portal.</p><div class="nav-btns"><button class="btn btn-k" onclick="closeModal(\'regModal\')">Done</button></div></div>';
+ }
+}
+function saveDetails(){var n=document.getElementById('rn'),p=document.getElementById('rp');if(!n.value||!p.value){(n.value?p:n).focus();return}reg.name=n.value;reg.phone=p.value;reg.email=document.getElementById('re').value;reg.org=document.getElementById('ro').value;reg.step=3;drawReg()}
+
+function sendEnquiry(f){var m=document.getElementById('okMsg');m.textContent='✓ Thank you. Your enquiry reference is CSL-E-'+(1000+Math.floor(Math.random()*9000))+'. Our team will call you within one working day. (Demo: nothing was sent.)';m.style.display='block';f.querySelectorAll('input,textarea').forEach(function(i){i.value=''})}
+
+// close mobile nav on link tap
+document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('nav').classList.remove('open')})});
+
+// language toggle (key strings only, for demo)
+var T={am:{nav_courses:'ኮርሶች',nav_verify:'ሰርተፊኬት ያረጋግጡ',nav_portal:'የሰልጣኞች ፖርታል',nav_consult:'የማማከር አገልግሎት',nav_events:'ዝግጅቶች',nav_contact:'ያግኙን',login:'ይግቡ',register:'ይመዝገቡ',hero_p:'የAutodesk እና የPMI ስልጠናዎችን ይመዝገቡ፣ የPearson VUE ፈተና ይውሰዱ፣ ሰርተፊኬቶችን ያረጋግጡ እና በኦንላይን ይማሩ።',cta_reg:'ለኮርስ ይመዝገቡ →',cta_verify:'ሰርተፊኬት ያረጋግጡ',hero_h:'ኢትዮጵያን <span class="o">የሚገነቡ</span> <span class="stroke">ክህሎቶች።</span>'}};
+var EN={};
+document.querySelectorAll('[data-i18n]').forEach(function(e){EN[e.dataset.i18n]=e.textContent});
+document.querySelectorAll('[data-i18n-html]').forEach(function(e){EN[e.dataset.i18nHtml]=e.innerHTML});
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){
+ var l=b.dataset.lang;document.querySelectorAll('.lang button').forEach(function(x){x.classList.toggle('on',x===b)});
+ document.body.classList.toggle('am',l==='am');document.documentElement.lang=l;
+ var D=l==='am'?T.am:EN;
+ document.querySelectorAll('[data-i18n]').forEach(function(e){if(D[e.dataset.i18n])e.textContent=D[e.dataset.i18n]});
+ document.querySelectorAll('[data-i18n-html]').forEach(function(e){if(D[e.dataset.i18nHtml])e.innerHTML=D[e.dataset.i18nHtml]});
+}});
+</script>
+</body>
+</html>
